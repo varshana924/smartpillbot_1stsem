@@ -1,17 +1,3 @@
-/*
-  IoT Enabled Smart Pill Bottle
-  ESP32 WROOM + HX711 + load cell
-
-  What it does
-  - Hosts a live dashboard on your Wi-Fi (open the IP shown in Serial Monitor)
-  - Learns the weight of ONE pill, then the weight of the FULL bottle
-  - Counts pills left and logs every dose (date + time, via NTP)
-  - At 10% of the original pill weight it logs a LOW STOCK alert and
-    sends an auto-order request to a webhook (IFTTT / Make / Zapier etc.)
-  - Everything is saved in flash, so it survives power cuts
-
-  Libraries: "HX711" by Bogdan Necula (bogde). The rest ship with the ESP32 core.
-*/
 
 #include <WiFi.h>
 #include <WebServer.h>
@@ -21,21 +7,18 @@
 #include <time.h>
 #include "HX711.h"
 
-// ---------- USER SETTINGS ----------
 const char* WIFI_SSID = "CMRIT CAMPUS WIFI";
 const char* WIFI_PASS = "password";
 
-// Auto-order webhook. Leave "" to skip the HTTP call (dashboard still shows the order).
-// Example (IFTTT): https://maker.ifttt.com/trigger/pill_low/with/key/YOUR_KEY
+
 const char* ORDER_WEBHOOK_URL = "";
 
-#define DT_PIN      16      // use the pin order that worked for you (swap if needed)
+#define DT_PIN      16    
 #define SCK_PIN     4
-#define BUZZER_PIN  25      // optional active buzzer, remove if unused
 
-float CAL_FACTOR = 420.0;           // <-- put the factor you found in Test 3
-const float LOW_STOCK_FRACTION = 0.10;   // 10% of original pill weight
-// -----------------------------------
+float CAL_FACTOR = 420.0;           
+const float LOW_STOCK_FRACTION = 0.10;   
+
 
 HX711 scale;
 WebServer server(80);
